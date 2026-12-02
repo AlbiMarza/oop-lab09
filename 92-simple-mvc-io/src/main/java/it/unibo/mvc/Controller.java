@@ -1,6 +1,9 @@
 package it.unibo.mvc;
 
 import java.io.File;
+import java.io.IOException;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 
 /**
  * Application controller. Performs the I/O.
@@ -15,8 +18,13 @@ public class Controller {
     /**
      * Sets the current file
      */
-    public void setCurrentFile(final String path) {
-        this.current = new File(path);
+    public void setCurrentFile(final File file) {
+        final File parent = file.getParentFile();
+        if (parent.exists()) {
+            current = file;
+        } else {
+            throw new IllegalArgumentException("Cannot save into a non-existing file.");
+        }
     }
     /**
      * Returns the current file.
@@ -25,6 +33,19 @@ public class Controller {
      */
     public File getCurrentFile() {
         return current;
+    }
+
+    /**
+     * Saves text in the designed file.
+     * 
+     * @param text to save
+     * 
+     * @throws IOException if the writing fails
+     */
+    public void save(final String text) throws IOException {
+        try (PrintStream out = new PrintStream(current, StandardCharsets.UTF_8)) {
+            out.println(text);
+        }
     }
 
     /**
