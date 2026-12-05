@@ -32,7 +32,7 @@ public final class SimpleController implements Controller {
         if (this.nextString == null) {
             throw new IllegalStateException("No string available");
         } else {
-            history.add(nexString);
+            history.add(this.nextString);
             IO.println(this.nextString);
         }
     }
